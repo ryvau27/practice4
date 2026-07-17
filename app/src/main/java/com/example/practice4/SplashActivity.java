@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -25,11 +24,32 @@ public class SplashActivity extends AppCompatActivity {
 
     private void routeBasedOnAuthState() {
         FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
-        if (currentUser != null) {
-            startActivity(new Intent(this, MainActivity.class));
-            finish();
-        } else {
-            Toast.makeText(this, "not logged in", Toast.LENGTH_LONG).show();
+        if (currentUser == null) {
+            goToLogin();
+            return;
         }
+
+        // Verify that the locally cached session is still logged in, reload.
+        currentUser.reload().addOnCompleteListener(task -> {
+            if (task.isSuccessful()) {
+                goToMain(currentUser);
+            } else {
+                FirebaseAuth.getInstance().signOut();
+                goToLogin();
+            }
+        });
+    }
+
+    private void goToMain(FirebaseUser user) {
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.putExtra(MainActivity.EXTRA_USER_NAME, user.getDisplayName());
+        intent.putExtra(MainActivity.EXTRA_USER_EMAIL, user.getEmail());
+        startActivity(intent);
+        finish();
+    }
+
+    private void goToLogin() {
+        startActivity(new Intent(this, LoginActivity.class));
+        finish();
     }
 }
