@@ -24,4 +24,10 @@
     <string name="error_passwords_dont_match">Passwords do not match</string>
     <string name="error_login_failed">Login failed: %1$s</string>
     <string name="error_registration_failed">Registration failed: %1$s</string>
+
+    <string name="nav_item_tasks">Tasks</string>
+    <string name="nav_item_profile">Profile</string>
+    <string name="nav_item_logout">Logout</string>
+    <string name="drawer_open">Open navigation drawer</string>
+    <string name="drawer_close">Close navigation drawer</string>
 </resources>
