@@ -30,4 +30,20 @@
     <string name="nav_item_logout">Logout</string>
     <string name="drawer_open">Open navigation drawer</string>
     <string name="drawer_close">Close navigation drawer</string>
+
+    <string name="title_add_task">Add Task</string>
+    <string name="title_edit_task">Edit Task</string>
+    <string name="action_edit_task">Edit task</string>
+    <string name="action_delete_task">Delete task</string>
+    <string name="hint_task_title">Title</string>
+    <string name="hint_task_description">Description</string>
+    <string name="hint_task_priority">Priority</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="error_task_title_required">Title is required</string>
+    <string-array name="task_priorities">
+        <item>Low</item>
+        <item>Medium</item>
+        <item>High</item>
+    </string-array>
 </resources>

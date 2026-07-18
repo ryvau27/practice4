@@ -1,9 +1,9 @@
 package com.example.practice4;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
@@ -105,14 +105,20 @@ public class MainActivity extends AppCompatActivity {
         } else if (id == R.id.nav_profile) {
             loadFragment(new ProfileFragment());
         } else if (id == R.id.nav_logout) {
-            // TODO
-            Toast.makeText(this, "Logout", Toast.LENGTH_SHORT).show();
-            drawerLayout.closeDrawer(GravityCompat.START);
+            logout();
             return true;
         }
         item.setChecked(true);
         drawerLayout.closeDrawer(GravityCompat.START);
         return true;
+    }
+
+    private void logout() {
+        FirebaseAuth.getInstance().signOut();
+        Intent intent = new Intent(this, LoginActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 
     private void loadFragment(Fragment fragment) {
