@@ -1,3 +1,49 @@
 <resources>
     <string name="app_name">practice4</string>
+
+    <string name="title_login">Welcome Back</string>
+    <string name="subtitle_login">Log in to continue</string>
+    <string name="btn_login">Log In</string>
+    <string name="prompt_no_account">Don\'t have an account?</string>
+    <string name="link_sign_up">Sign Up</string>
+
+    <string name="title_sign_up">Create Account</string>
+    <string name="subtitle_sign_up">Sign up to get started</string>
+    <string name="btn_sign_up">Create Account</string>
+    <string name="prompt_have_account">Already have an account?</string>
+    <string name="link_login">Log In</string>
+
+    <string name="hint_name">Full Name</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_confirm_password">Confirm Password</string>
+
+    <string name="error_empty_fields">Please fill in all fields</string>
+    <string name="error_invalid_email">Please enter a valid email address</string>
+    <string name="error_password_too_short">Password must be at least 6 characters</string>
+    <string name="error_passwords_dont_match">Passwords do not match</string>
+    <string name="error_login_failed">Login failed: %1$s</string>
+    <string name="error_registration_failed">Registration failed: %1$s</string>
+
+    <string name="nav_item_tasks">Tasks</string>
+    <string name="nav_item_profile">Profile</string>
+    <string name="nav_item_logout">Logout</string>
+    <string name="drawer_open">Open navigation drawer</string>
+    <string name="drawer_close">Close navigation drawer</string>
+
+    <string name="title_add_task">Add Task</string>
+    <string name="title_edit_task">Edit Task</string>
+    <string name="action_edit_task">Edit task</string>
+    <string name="action_delete_task">Delete task</string>
+    <string name="hint_task_title">Title</string>
+    <string name="hint_task_description">Description</string>
+    <string name="hint_task_priority">Priority</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="error_task_title_required">Title is required</string>
+    <string-array name="task_priorities">
+        <item>Low</item>
+        <item>Medium</item>
+        <item>High</item>
+    </string-array>
 </resources>
