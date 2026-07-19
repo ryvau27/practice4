@@ -25,6 +25,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Drawer destination showing the signed-in user's tasks in a RecyclerView
+ */
 public class TasksListFragment extends Fragment {
 
     private static final String TAG = "TasksListFragment";
@@ -121,6 +124,7 @@ public class TasksListFragment extends Fragment {
                         Toast.makeText(getContext(), "Failed to delete task: " + e.getMessage(), Toast.LENGTH_LONG).show());
     }
 
+    // Query, scoped to the current user.
     private void attachTasksListener() {
         String uid = FirebaseAuth.getInstance().getCurrentUser() != null
                 ? FirebaseAuth.getInstance().getCurrentUser().getUid()

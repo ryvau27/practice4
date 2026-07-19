@@ -16,6 +16,10 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
+/**
+ * Email/password sign-in screen. On success, forwards the user's display name
+ * and email to MainActivity via intent extras.
+ */
 public class LoginActivity extends AppCompatActivity {
 
     private TextInputEditText emailEditText;
@@ -43,6 +47,7 @@ public class LoginActivity extends AppCompatActivity {
         goToSignUpText.setOnClickListener(v -> startActivity(new Intent(this, SignUpActivity.class)));
     }
 
+    // Skip straight to Home if this activity is reached while already signed in.
     @Override
     protected void onStart() {
         super.onStart();

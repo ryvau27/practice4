@@ -22,6 +22,10 @@ import com.example.practice4.ui.TasksListFragment;
 import com.google.android.material.navigation.NavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 
+/**
+ * Home screen: hosts the Navigation Drawer and swaps between
+ * TasksListFragment and ProfileFragment in the content container.
+ */
 public class MainActivity extends AppCompatActivity {
 
     public static final String EXTRA_USER_NAME = "com.example.practice4.extra.USER_NAME";
@@ -62,6 +66,8 @@ public class MainActivity extends AppCompatActivity {
             loadFragment(new TasksListFragment());
         }
 
+        // Back button closes an open drawer first; otherwise falls through to
+        // the default back behavior.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -75,6 +81,8 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    // Prefer the name/email passed via intent extras (fresh login/signup); fall
+    // back to FirebaseAuth's cached user for a restored/persisted session.
     private void populateNavHeader(NavigationView navView) {
         View headerView = navView.getHeaderView(0);
         TextView headerName = headerView.findViewById(R.id.headerUserName);

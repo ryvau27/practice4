@@ -12,6 +12,10 @@ import com.example.practice4.R;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.FirebaseAuth;
 
+/**
+ * Drawer destination showing the signed-in user's name and email, read
+ * directly from current user.
+ */
 public class ProfileFragment extends Fragment {
 
     public ProfileFragment() {

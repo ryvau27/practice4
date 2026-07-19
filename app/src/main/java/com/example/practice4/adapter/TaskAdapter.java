@@ -16,6 +16,10 @@ import com.example.practice4.model.Task;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Binds a list of Tasks into item_task.xml rows and reports
+ * user actions (checkbox toggle, edit, delete).
+ */
 public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder> {
 
     public interface TaskActionListener {
@@ -80,6 +84,8 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
             descriptionText.setText(task.getDescription());
             priorityText.setText(task.getPriority());
 
+            // Clear the listener before setChecked so restoring state on a
+            // recycled row doesn't fire a onToggleDone callback.
             doneCheckBox.setOnCheckedChangeListener(null);
             doneCheckBox.setChecked(task.isDone());
             doneCheckBox.setOnCheckedChangeListener((buttonView, isChecked) -> {

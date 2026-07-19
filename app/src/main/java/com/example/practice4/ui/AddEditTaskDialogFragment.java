@@ -18,6 +18,11 @@ import com.example.practice4.model.Task;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
+/**
+ * Dialog for adding a new task or editing an existing
+ * one, (pre-filled from its arguments). Only collects
+ * and validates field values, the caller decides whether to insert or update.
+ */
 public class AddEditTaskDialogFragment extends DialogFragment {
 
     private static final String ARG_TITLE = "arg_title";
@@ -80,6 +85,8 @@ public class AddEditTaskDialogFragment extends DialogFragment {
                 .setNegativeButton(R.string.btn_cancel, (d, which) -> dismiss())
                 .create();
 
+        // Positive button listener is set here so an
+        // invalid title can show an error without auto-dismissing the dialog.
         dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String title = titleEditText.getText() == null ? "" : titleEditText.getText().toString().trim();
             String description = descriptionEditText.getText() == null ? "" : descriptionEditText.getText().toString().trim();

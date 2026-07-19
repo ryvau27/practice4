@@ -22,6 +22,11 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Account creation screen. Creates the Firebase Auth user
+ * then writes a matching users/{uid} document to Firestore
+ * before continuing to MainActivity.
+ */
 public class SignUpActivity extends AppCompatActivity {
 
     private static final int MIN_PASSWORD_LENGTH = 6;
@@ -111,6 +116,8 @@ public class SignUpActivity extends AppCompatActivity {
                             .setDisplayName(name)
                             .build();
 
+                    // Set the Auth display name first so it's available app-wide (nav
+                    // drawer header, profile) before the Firestore user doc is written.
                     newUser.updateProfile(profileUpdate).addOnCompleteListener(profileTask -> saveUserDocument(newUser, name, email));
                 });
     }

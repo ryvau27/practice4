@@ -10,6 +10,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
+/**
+ * Launcher screen. Shows briefly, then routes to MainActivity if a
+ * valid session exists, or LoginActivity otherwise.
+ */
 public class SplashActivity extends AppCompatActivity {
 
     private static final long SPLASH_DELAY_MS = 1200;
@@ -29,7 +33,9 @@ public class SplashActivity extends AppCompatActivity {
             return;
         }
 
-        // Verify that the locally cached session is still logged in, reload.
+        // FirebaseAuth caches the session locally, so currentUser != null doesn't
+        // guarantee the account still exists server-side.
+        // reload() re-checks with the server before trusting the session.
         currentUser.reload().addOnCompleteListener(task -> {
             if (task.isSuccessful()) {
                 goToMain(currentUser);

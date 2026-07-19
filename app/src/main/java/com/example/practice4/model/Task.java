@@ -4,6 +4,10 @@ import com.google.firebase.Timestamp;
 import com.google.firebase.firestore.Exclude;
 import com.google.firebase.firestore.ServerTimestamp;
 
+/**
+ * To-do item, stored in the top-level tasks collection
+ * scoped to its owner via userId.
+ */
 public class Task {
 
     private String title;
@@ -11,12 +15,16 @@ public class Task {
     private String priority;
     private boolean done;
     private String userId;
+
+    // Left null on insert, Firestore fills it in with the server time on write.
     @ServerTimestamp
     private Timestamp createdAt;
 
+    // The Firestore document ID is attached after a read.
     @Exclude
     private String id;
 
+    // Required no-arg constructor for Firestore deserialization.
     public Task() {
     }
 
