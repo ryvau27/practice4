@@ -17,14 +17,14 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 
+import com.example.practice4.ui.PlacesListFragment;
 import com.example.practice4.ui.ProfileFragment;
-import com.example.practice4.ui.TasksListFragment;
 import com.google.android.material.navigation.NavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 
 /**
  * Home screen: hosts the Navigation Drawer and swaps between
- * TasksListFragment and ProfileFragment in the content container.
+ * PlacesListFragment and ProfileFragment in the content container.
  */
 public class MainActivity extends AppCompatActivity {
 
@@ -62,8 +62,8 @@ public class MainActivity extends AppCompatActivity {
         navView.setNavigationItemSelectedListener(this::onNavItemSelected);
 
         if (savedInstanceState == null) {
-            navView.setCheckedItem(R.id.nav_tasks);
-            loadFragment(new TasksListFragment());
+            navView.setCheckedItem(R.id.nav_places);
+            loadFragment(new PlacesListFragment());
         }
 
         // Back button closes an open drawer first; otherwise falls through to
@@ -108,8 +108,8 @@ public class MainActivity extends AppCompatActivity {
 
     private boolean onNavItemSelected(android.view.MenuItem item) {
         int id = item.getItemId();
-        if (id == R.id.nav_tasks) {
-            loadFragment(new TasksListFragment());
+        if (id == R.id.nav_places) {
+            loadFragment(new PlacesListFragment());
         } else if (id == R.id.nav_profile) {
             loadFragment(new ProfileFragment());
         } else if (id == R.id.nav_logout) {
