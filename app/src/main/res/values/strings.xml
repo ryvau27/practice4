@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">practice4</string>
+    <string name="app_name">Practice 5</string>
 
     <string name="title_login">Welcome Back</string>
     <string name="subtitle_login">Log in to continue</string>
@@ -26,10 +26,12 @@
     <string name="error_registration_failed">Registration failed: %1$s</string>
 
     <string name="nav_item_places">Places</string>
+    <string name="nav_item_map">Map</string>
     <string name="nav_item_profile">Profile</string>
     <string name="nav_item_logout">Logout</string>
     <string name="drawer_open">Open navigation drawer</string>
     <string name="drawer_close">Close navigation drawer</string>
+    <string name="action_back">Back</string>
 
     <string name="title_add_place">Add Place</string>
     <string name="title_edit_place">Edit Place</string>

@@ -31,9 +31,7 @@ import java.io.IOException;
 import java.util.List;
 
 /**
- * Full-screen map for visually choosing a location: tap anywhere to drop a
- * pin, or search an address/place name to jump there, then confirm to send
- * the picked coordinates back to the caller.
+ * Full-screen map for visually choosing a location
  */
 public class LocationPickerDialogFragment extends DialogFragment implements OnMapReadyCallback {
 
@@ -78,8 +76,7 @@ public class LocationPickerDialogFragment extends DialogFragment implements OnMa
     @Override
     public void onStart() {
         super.onStart();
-        // Dialog fragments default to a small wrap-content window; a location
-        // picker needs the full screen to be usable.
+        // Dialog fragments default to a small wrap-content window
         if (getDialog() != null && getDialog().getWindow() != null) {
             getDialog().getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
         }
@@ -146,6 +143,8 @@ public class LocationPickerDialogFragment extends DialogFragment implements OnMa
         }
     }
 
+    // Geocoder.getFromLocationName() makes a blocking network call, so it must
+    // run off the main thread
     private void searchLocation(String query) {
         if (TextUtils.isEmpty(query) || googleMap == null) {
             return;

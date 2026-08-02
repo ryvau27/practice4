@@ -11,6 +11,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.practice4.MainActivity;
 import com.example.practice4.R;
 import com.example.practice4.adapter.PlaceAdapter;
 import com.example.practice4.model.Place;
@@ -64,6 +65,14 @@ public class PlacesListFragment extends Fragment {
             @Override
             public void onDeletePlace(Place place) {
                 deletePlace(place);
+            }
+
+            @Override
+            public void onViewPlaceOnMap(Place place) {
+                // Pushed as a detail screen on MainActivity's fragment back stack,
+              
+                ((MainActivity) requireActivity()).showDetailFragment(
+                        PlaceMapFragment.newInstance(place.getTitle(), place.getLatitude(), place.getLongitude()));
             }
         });
 

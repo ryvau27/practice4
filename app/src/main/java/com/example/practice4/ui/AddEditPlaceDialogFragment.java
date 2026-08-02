@@ -90,6 +90,7 @@ public class AddEditPlaceDialogFragment extends DialogFragment {
             categoryDropdown.setText(categories[0], false);
         }
 
+        // Seed the picker at whatever coordinates are already in the fields 
         pickOnMapButton.setOnClickListener(v -> {
             Double currentLat = parseCoordinate(currentText(latitudeEditText), -90, 90);
             Double currentLng = parseCoordinate(currentText(longitudeEditText), -180, 180);
@@ -113,8 +114,7 @@ public class AddEditPlaceDialogFragment extends DialogFragment {
                 .setNegativeButton(R.string.btn_cancel, (d, which) -> dismiss())
                 .create();
 
-        // Positive button listener is set here (not via setPositiveButton) so an
-        // invalid title/coordinates can show an error without auto-dismissing.
+        // Positive button listener is set here 
         dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String title = titleEditText.getText() == null ? "" : titleEditText.getText().toString().trim();
             String description = descriptionEditText.getText() == null ? "" : descriptionEditText.getText().toString().trim();

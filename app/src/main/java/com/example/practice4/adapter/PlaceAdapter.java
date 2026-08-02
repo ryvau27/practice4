@@ -28,6 +28,8 @@ public class PlaceAdapter extends RecyclerView.Adapter<PlaceAdapter.PlaceViewHol
         void onEditPlace(Place place);
 
         void onDeletePlace(Place place);
+
+        void onViewPlaceOnMap(Place place);
     }
 
     private final List<Place> places = new ArrayList<>();
@@ -103,6 +105,13 @@ public class PlaceAdapter extends RecyclerView.Adapter<PlaceAdapter.PlaceViewHol
             deleteButton.setOnClickListener(v -> {
                 if (listener != null) {
                     listener.onDeletePlace(place);
+                }
+            });
+
+            // Card-level tap (checkbox/edit/delete intercept their own touches first).
+            itemView.setOnClickListener(v -> {
+                if (listener != null) {
+                    listener.onViewPlaceOnMap(place);
                 }
             });
         }
