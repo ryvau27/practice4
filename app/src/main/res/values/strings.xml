@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">practice4</string>
+    <string name="app_name">Practice 5</string>
 
     <string name="title_login">Welcome Back</string>
     <string name="subtitle_login">Log in to continue</string>
@@ -25,12 +25,45 @@
     <string name="error_login_failed">Login failed: %1$s</string>
     <string name="error_registration_failed">Registration failed: %1$s</string>
 
-    <string name="nav_item_tasks">Tasks</string>
+    <string name="nav_item_places">Places</string>
+    <string name="nav_item_map">Map</string>
     <string name="nav_item_profile">Profile</string>
     <string name="nav_item_logout">Logout</string>
     <string name="drawer_open">Open navigation drawer</string>
     <string name="drawer_close">Close navigation drawer</string>
+    <string name="action_back">Back</string>
 
+    <string name="title_add_place">Add Place</string>
+    <string name="title_edit_place">Edit Place</string>
+    <string name="action_edit_place">Edit place</string>
+    <string name="action_delete_place">Delete place</string>
+    <string name="hint_place_title">Title</string>
+    <string name="hint_place_description">Description</string>
+    <string name="hint_place_category">Category</string>
+    <string name="hint_latitude">Latitude</string>
+    <string name="hint_longitude">Longitude</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="error_place_title_required">Title is required</string>
+    <string name="error_invalid_coordinates">Enter valid latitude (-90 to 90) and longitude (-180 to 180)</string>
+    <string name="btn_pick_on_map">Pick on Map</string>
+    <string name="hint_search_location">Search for an address or place</string>
+    <string name="action_search">Search</string>
+    <string name="action_use_this_location">Use this location</string>
+    <string name="error_location_not_found">Location not found</string>
+    <string name="error_location_search_failed">Search failed: %1$s</string>
+    <string-array name="place_categories">
+        <item>Restaurant</item>
+        <item>Landmark</item>
+        <item>Museum</item>
+        <item>Park</item>
+        <item>Other</item>
+    </string-array>
+
+    <!-- Unused by any active code; kept only because the commented-out Task
+         Java files' orphaned XML layouts (item_task.xml, dialog_add_edit_task.xml,
+         fragment_tasks_list.xml) still reference these and can't be commented out. -->
+    <string name="nav_item_tasks">Tasks</string>
     <string name="title_add_task">Add Task</string>
     <string name="title_edit_task">Edit Task</string>
     <string name="action_edit_task">Edit task</string>
@@ -38,8 +71,6 @@
     <string name="hint_task_title">Title</string>
     <string name="hint_task_description">Description</string>
     <string name="hint_task_priority">Priority</string>
-    <string name="btn_save">Save</string>
-    <string name="btn_cancel">Cancel</string>
     <string name="error_task_title_required">Title is required</string>
     <string-array name="task_priorities">
         <item>Low</item>
